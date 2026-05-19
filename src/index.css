@@ -17,3 +17,410 @@ button,
 input {
   font: inherit;
 }
+
+.tile-card {
+  border: 1px solid oklch(72% 0.035 82);
+  border-radius: clamp(0.48rem, 7cqw, 0.78rem);
+  background:
+    radial-gradient(circle at 24% 14%, oklch(99% 0.012 88 / 0.92), transparent 28%),
+    linear-gradient(145deg, oklch(97% 0.028 86), oklch(87% 0.056 82) 58%, oklch(73% 0.058 75));
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0.006 90 / 0.86),
+    inset 0 -0.55rem 1rem oklch(50% 0.052 75 / 0.22),
+    0 0.45rem 0 oklch(58% 0.045 76),
+    0 1.1rem 1.9rem oklch(12% 0.02 150 / 0.44);
+  color: var(--tile-ink);
+  contain: layout paint;
+  padding: clamp(0.4rem, 5.8cqw, 0.66rem);
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  transition:
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tile-card::before,
+.tile-card::after {
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.tile-card::before {
+  box-shadow:
+    inset 0 0 0 0.28rem oklch(96% 0.024 84 / 0.72),
+    inset 0 0.5rem 0.65rem oklch(100% 0.004 90 / 0.54),
+    inset 0 -0.65rem 0.9rem oklch(55% 0.04 78 / 0.2);
+  z-index: 1;
+}
+
+.tile-card::after {
+  background-image:
+    radial-gradient(circle at 18% 22%, oklch(64% 0.035 76 / 0.16) 0 0.04rem, transparent 0.055rem),
+    radial-gradient(circle at 72% 64%, oklch(100% 0.006 88 / 0.4) 0 0.035rem, transparent 0.052rem),
+    linear-gradient(120deg, transparent 0 44%, oklch(100% 0.004 90 / 0.22) 48%, transparent 54% 100%);
+  background-size:
+    1.7rem 1.45rem,
+    1.2rem 1.1rem,
+    100% 100%;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.tile-card:hover {
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0.006 90 / 0.9),
+    inset 0 -0.55rem 1rem oklch(50% 0.052 75 / 0.18),
+    0 0.65rem 0 oklch(54% 0.048 76),
+    0 1.45rem 2.35rem oklch(10% 0.025 150 / 0.5),
+    0 0 1.8rem var(--tile-glow);
+  filter: saturate(1.03);
+}
+
+.tile-card__shine {
+  background: radial-gradient(circle at 32% 16%, oklch(100% 0.006 90 / 0.82), transparent 34%);
+  inset: -42% -38% 42% -38%;
+  opacity: 0.3;
+  pointer-events: none;
+  position: absolute;
+  transform: translate3d(-12%, -8%, 0) rotate(13deg);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 4;
+}
+
+.tile-card:hover .tile-card__shine {
+  opacity: 0.72;
+  transform: translate3d(8%, 16%, 0) rotate(13deg);
+}
+
+.tile-card__face {
+  background:
+    linear-gradient(155deg, oklch(99% 0.018 88), oklch(95% 0.034 83) 58%, oklch(90% 0.048 79)),
+    radial-gradient(circle at 50% 38%, var(--tile-wash), transparent 62%);
+  border: 1px solid oklch(72% 0.035 84 / 0.76);
+  border-radius: clamp(0.34rem, 5cqw, 0.56rem);
+  box-shadow:
+    inset 0 0 0 1px oklch(100% 0.006 90 / 0.54),
+    inset 0 0.65rem 1.1rem oklch(100% 0.006 90 / 0.35),
+    inset 0 -0.45rem 0.75rem oklch(62% 0.04 80 / 0.16);
+  display: grid;
+  grid-template-rows: min-content minmax(0, 1fr) min-content;
+  height: 100%;
+  padding: clamp(0.34rem, 5cqw, 0.58rem);
+  position: relative;
+  z-index: 2;
+}
+
+.tile-card__header,
+.tile-card__footer {
+  align-items: center;
+  display: flex;
+  gap: 0.35rem;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.tile-card__family,
+.tile-card__rank {
+  color: var(--tile-muted);
+  font-size: clamp(0.48rem, 6.4cqw, 0.66rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tile-card__value {
+  align-items: center;
+  background: color-mix(in oklch, var(--tile-wash) 68%, oklch(99% 0.012 88));
+  border: 1px solid color-mix(in oklch, var(--tile-ink) 26%, transparent);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 oklch(100% 0.006 90 / 0.7);
+  color: var(--tile-deep);
+  display: inline-flex;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(0.58rem, 7cqw, 0.78rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 950;
+  justify-content: center;
+  line-height: 1;
+  min-width: 1.36rem;
+  padding: 0.18rem 0.34rem;
+}
+
+.tile-card__art {
+  align-items: center;
+  display: grid;
+  justify-items: center;
+  min-height: 0;
+  padding: clamp(0.24rem, 4cqw, 0.46rem) 0;
+  position: relative;
+}
+
+.tile-card__art::before {
+  background:
+    radial-gradient(ellipse at center, var(--tile-glow), transparent 68%),
+    linear-gradient(90deg, transparent, color-mix(in oklch, var(--tile-ink) 18%, transparent), transparent);
+  border-radius: 999px;
+  content: '';
+  height: 64%;
+  opacity: 0.7;
+  position: absolute;
+  width: 82%;
+}
+
+.tile-card__pip-grid {
+  align-items: center;
+  aspect-ratio: 1;
+  display: grid;
+  gap: clamp(0.1rem, 2.6cqw, 0.26rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  position: relative;
+  width: min(76%, 5.8rem);
+}
+
+.tile-card__pip-cell {
+  display: block;
+  position: relative;
+}
+
+.tile-card__pip-cell--empty {
+  visibility: hidden;
+}
+
+.tile-card__dot {
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 50% 50%, oklch(99% 0.012 88) 0 22%, transparent 24%),
+    radial-gradient(circle at 38% 32%, oklch(100% 0.006 90 / 0.8), transparent 28%),
+    radial-gradient(circle at 50% 50%, var(--tile-wash) 0 44%, var(--tile-ink) 46% 63%, var(--tile-deep) 65%);
+  border: 1px solid color-mix(in oklch, var(--tile-deep) 66%, transparent);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0.08rem 0.16rem oklch(100% 0.006 90 / 0.62),
+    0 0.1rem 0.12rem oklch(28% 0.045 80 / 0.2);
+  width: 78%;
+}
+
+.tile-card__bamboo {
+  background:
+    linear-gradient(90deg, transparent 0 18%, color-mix(in oklch, var(--tile-deep) 72%, transparent) 19% 27%, transparent 28% 72%, color-mix(in oklch, var(--tile-deep) 72%, transparent) 73% 81%, transparent 82% 100%),
+    linear-gradient(180deg, color-mix(in oklch, var(--tile-wash) 65%, oklch(99% 0.012 88)) 0 15%, var(--tile-ink) 16% 42%, var(--tile-wash) 43% 56%, var(--tile-ink) 57% 84%, var(--tile-deep) 85%);
+  border-radius: 999px;
+  box-shadow:
+    inset 0.08rem 0 0.08rem oklch(100% 0.006 90 / 0.44),
+    inset -0.08rem 0 0.08rem oklch(20% 0.04 150 / 0.2),
+    0 0.12rem 0.12rem oklch(28% 0.045 80 / 0.2);
+  height: 94%;
+  min-height: 0.8rem;
+  width: 42%;
+}
+
+.tile-card__character {
+  align-items: center;
+  color: var(--tile-ink);
+  display: grid;
+  justify-items: center;
+  position: relative;
+}
+
+.tile-card__character-rank {
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 42cqw, 5.15rem);
+  font-weight: 900;
+  line-height: 0.82;
+  text-shadow:
+    0 0.08rem 0 oklch(100% 0.006 90 / 0.7),
+    0 0.16rem 0.12rem oklch(24% 0.05 28 / 0.18);
+}
+
+.tile-card__stamp {
+  background: color-mix(in oklch, var(--tile-wash) 72%, oklch(98% 0.016 88));
+  border: 1px solid color-mix(in oklch, var(--tile-ink) 46%, transparent);
+  border-radius: 0.18rem;
+  color: var(--tile-deep);
+  font-size: clamp(0.48rem, 6.8cqw, 0.68rem);
+  font-weight: 950;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  margin-top: 0.24rem;
+  padding: 0.18rem 0.26rem;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+}
+
+.tile-card__seal {
+  align-items: center;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(145deg, color-mix(in oklch, var(--tile-wash) 74%, oklch(99% 0.012 88)), oklch(96% 0.026 86)),
+    radial-gradient(circle at center, var(--tile-glow), transparent 64%);
+  border: clamp(0.1rem, 1.7cqw, 0.18rem) solid var(--tile-ink);
+  border-radius: clamp(0.36rem, 5cqw, 0.58rem);
+  box-shadow:
+    inset 0 0 0 0.12rem oklch(100% 0.006 90 / 0.46),
+    0 0.18rem 0.22rem oklch(22% 0.04 80 / 0.22);
+  color: var(--tile-deep);
+  display: grid;
+  justify-items: center;
+  padding: 0.24rem;
+  position: relative;
+  transform: rotate(-2deg);
+  width: min(74%, 5.2rem);
+}
+
+.tile-card__seal--wind {
+  border-style: double;
+}
+
+.tile-card__seal-label {
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  font-size: clamp(0.94rem, 18cqw, 1.9rem);
+  font-weight: 950;
+  line-height: 0.92;
+  text-align: center;
+}
+
+.tile-card__seal-kind {
+  color: var(--tile-muted);
+  font-size: clamp(0.48rem, 6.5cqw, 0.68rem);
+  font-weight: 950;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tile-card__footer {
+  color: var(--tile-muted);
+  font-size: clamp(0.5rem, 6.5cqw, 0.68rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tile-card__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile-card--compact {
+  border-radius: 0.5rem;
+  padding: 0.3rem;
+}
+
+.tile-card--compact .tile-card__face {
+  border-radius: 0.36rem;
+  padding: 0.25rem;
+}
+
+.tile-card--compact .tile-card__footer {
+  display: none;
+}
+
+.tile-card--compact .tile-card__header {
+  gap: 0.18rem;
+}
+
+.tile-card--compact .tile-card__family {
+  font-size: 0.42rem;
+}
+
+.tile-card--compact .tile-card__value {
+  font-size: 0.5rem;
+  min-width: 1rem;
+  padding: 0.1rem 0.2rem;
+}
+
+.tile-card--compact .tile-card__art {
+  padding: 0.08rem 0 0;
+}
+
+.tile-card--compact .tile-card__pip-grid {
+  gap: 0.06rem;
+  width: 86%;
+}
+
+.tile-card--compact .tile-card__character-rank {
+  font-size: 1.45rem;
+}
+
+.tile-card--compact .tile-card__seal {
+  border-width: 0.08rem;
+  width: 78%;
+}
+
+.tile-card--compact .tile-card__seal-label {
+  font-size: 0.62rem;
+}
+
+@media (max-width: 479px) {
+  .tile-card:not(.tile-card--compact) {
+    padding: clamp(0.26rem, 3.4cqw, 0.4rem);
+  }
+
+  .tile-card:not(.tile-card--compact) .tile-card__face {
+    padding: clamp(0.24rem, 3.4cqw, 0.36rem);
+  }
+
+  .tile-card:not(.tile-card--compact) .tile-card__footer {
+    display: none;
+  }
+
+  .tile-card:not(.tile-card--compact) .tile-card__family {
+    font-size: clamp(0.36rem, 6.2cqw, 0.48rem);
+    letter-spacing: 0.08em;
+  }
+
+  .tile-card:not(.tile-card--compact) .tile-card__value {
+    font-size: clamp(0.42rem, 6.6cqw, 0.56rem);
+    min-width: 1rem;
+    padding: 0.11rem 0.22rem;
+  }
+
+  .tile-card:not(.tile-card--compact) .tile-card__art {
+    padding: 0.08rem 0 0;
+  }
+
+  .tile-card:not(.tile-card--compact) .tile-card__pip-grid {
+    gap: clamp(0.04rem, 1.8cqw, 0.1rem);
+    width: 82%;
+  }
+
+  .tile-card:not(.tile-card--compact) .tile-card__stamp,
+  .tile-card:not(.tile-card--compact) .tile-card__seal-kind {
+    display: none;
+  }
+
+  .tile-card:not(.tile-card--compact) .tile-card__seal {
+    width: 78%;
+  }
+
+  .tile-card:not(.tile-card--compact) .tile-card__seal-label {
+    font-size: clamp(0.48rem, 16cqw, 0.82rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-card,
+  .tile-card * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .tile-card {
+    transform: none !important;
+    will-change: auto;
+  }
+}
