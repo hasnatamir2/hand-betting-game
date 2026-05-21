@@ -32,7 +32,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
             <button
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-md bg-amber-300 px-6 text-base font-bold text-emerald-950 shadow-xl shadow-black/25 transition hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200"
+              className="cursor-pointer inline-flex h-14 items-center justify-center gap-2 rounded-md bg-amber-300 px-6 text-base font-bold text-emerald-950 shadow-xl shadow-black/25 transition hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200"
               onClick={onStart}
               type="button"
             >
