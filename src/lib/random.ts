@@ -1,3 +1,3 @@
-export type RandomSource = () => number;
+export type RandomSource = () => number
 
-export const defaultRandom: RandomSource = () => Math.random();
+export const defaultRandom: RandomSource = () => Math.random()

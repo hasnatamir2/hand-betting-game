@@ -1,9 +1,9 @@
-import clsx from "clsx";
-import type { RoundResult } from "../../game/types";
+import clsx from 'clsx'
+import type { RoundResult } from '../../game/types'
 
 type HistoryPanelProps = {
-  history: RoundResult[];
-};
+  history: RoundResult[]
+}
 
 export function HistoryPanel({ history }: HistoryPanelProps) {
   return (
@@ -32,11 +32,11 @@ export function HistoryPanel({ history }: HistoryPanelProps) {
                 </span>
                 <span
                   className={clsx(
-                    "rounded px-2 py-1 text-xs font-black uppercase tracking-wider",
-                    round.outcome === "win" &&
-                      "bg-emerald-300 text-emerald-950",
-                    round.outcome === "loss" && "bg-red-300 text-red-950",
-                    round.outcome === "push" && "bg-amber-200 text-amber-950",
+                    'rounded px-2 py-1 text-xs font-black uppercase tracking-wider',
+                    round.outcome === 'win' &&
+                      'bg-emerald-300 text-emerald-950',
+                    round.outcome === 'loss' && 'bg-red-300 text-red-950',
+                    round.outcome === 'push' && 'bg-amber-200 text-amber-950',
                   )}
                 >
                   {round.outcome}
@@ -50,7 +50,7 @@ export function HistoryPanel({ history }: HistoryPanelProps) {
               <div className="flex items-center justify-between gap-3 text-xs text-emerald-50/55">
                 <span>Bet {round.bet}</span>
                 <span>
-                  Score {round.scoreDelta > 0 ? "+" : ""}
+                  Score {round.scoreDelta > 0 ? '+' : ''}
                   {round.scoreDelta}
                 </span>
                 <span>Streak {round.streakAfter}</span>
@@ -60,13 +60,13 @@ export function HistoryPanel({ history }: HistoryPanelProps) {
         </div>
       )}
     </section>
-  );
+  )
 }
 
 type HandTotalProps = {
-  label: string;
-  value: number;
-};
+  label: string
+  value: number
+}
 
 function HandTotal({ label, value }: HandTotalProps) {
   return (
@@ -74,5 +74,5 @@ function HandTotal({ label, value }: HandTotalProps) {
       <span className="block text-xs text-emerald-50/50">{label}</span>
       <span className="font-mono text-2xl font-bold text-white">{value}</span>
     </div>
-  );
+  )
 }

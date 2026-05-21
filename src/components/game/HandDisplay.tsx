@@ -1,14 +1,14 @@
-import type { Hand, RoundOutcome } from "../../game/types";
-import { TileCard } from "./TileCard";
+import type { Hand, RoundOutcome } from '../../game/types'
+import { TileCard } from './TileCard'
 
 type HandDisplayProps = {
-  hand: Hand | null;
-  outcome?: RoundOutcome;
-};
+  hand: Hand | null
+  outcome?: RoundOutcome
+}
 
 export function HandDisplay({ hand, outcome }: HandDisplayProps) {
   if (!hand) {
-    return null;
+    return null
   }
 
   return (
@@ -33,5 +33,5 @@ export function HandDisplay({ hand, outcome }: HandDisplayProps) {
         ))}
       </div>
     </section>
-  );
+  )
 }

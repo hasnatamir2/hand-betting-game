@@ -1,41 +1,41 @@
-import { AnimatePresence, motion } from "motion/react";
-import { useState, type FormEvent } from "react";
-import type { GameState } from "../../game/types";
-import { useLeaderboardStore } from "../../stores/leaderboard-store";
+import { AnimatePresence, motion } from 'motion/react'
+import { useState, type FormEvent } from 'react'
+import type { GameState } from '../../game/types'
+import { useLeaderboardStore } from '../../stores/leaderboard-store'
 
 type GameOverDialogProps = {
-  game: GameState;
-  onPlayAgain: () => void;
-  onReturn: () => void;
-};
+  game: GameState
+  onPlayAgain: () => void
+  onReturn: () => void
+}
 
 export function GameOverDialog({
   game,
   onPlayAgain,
   onReturn,
 }: GameOverDialogProps) {
-  const saveScore = useLeaderboardStore((state) => state.saveScore);
-  const [name, setName] = useState("");
-  const [saved, setSaved] = useState(false);
+  const saveScore = useLeaderboardStore((state) => state.saveScore)
+  const [name, setName] = useState('')
+  const [saved, setSaved] = useState(false)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+    event.preventDefault()
 
     if (saved) {
-      return;
+      return
     }
 
     saveScore({
       name,
       score: game.score,
       streak: game.streak,
-    });
-    setSaved(true);
+    })
+    setSaved(true)
   }
 
   return (
     <AnimatePresence>
-      {game.status === "gameOver" ? (
+      {game.status === 'gameOver' ? (
         <motion.div
           animate={{ opacity: 1 }}
           className="fixed inset-0 z-50 grid place-items-center bg-black/70 px-4 py-6 backdrop-blur-sm"
@@ -46,7 +46,7 @@ export function GameOverDialog({
             animate={{ scale: 1, y: 0 }}
             className="w-full max-w-md rounded-md border border-amber-200/30 bg-[#092319] p-6 text-white shadow-2xl shadow-black"
             initial={{ scale: 0.96, y: 18 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
           >
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-200/75">
               Game over
@@ -55,7 +55,7 @@ export function GameOverDialog({
               {game.score} points
             </h2>
             <p className="mt-3 text-sm leading-6 text-emerald-50/70">
-              {game.gameOverReason ?? "The table is closed."}
+              {game.gameOverReason ?? 'The table is closed.'}
             </p>
 
             <form className="mt-5 space-y-3" onSubmit={handleSubmit}>
@@ -75,7 +75,7 @@ export function GameOverDialog({
                 disabled={saved}
                 type="submit"
               >
-                {saved ? "Score Saved" : "Save Score"}
+                {saved ? 'Score Saved' : 'Save Score'}
               </button>
             </form>
 
@@ -99,5 +99,5 @@ export function GameOverDialog({
         </motion.div>
       ) : null}
     </AnimatePresence>
-  );
+  )
 }

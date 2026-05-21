@@ -1,9 +1,9 @@
-import { Trophy } from "lucide-react";
-import type { LeaderboardEntry } from "../../lib/storage";
+import { Trophy } from 'lucide-react'
+import type { LeaderboardEntry } from '../../lib/storage'
 
 type LeaderboardProps = {
-  entries: LeaderboardEntry[];
-};
+  entries: LeaderboardEntry[]
+}
 
 export function Leaderboard({ entries }: LeaderboardProps) {
   return (
@@ -25,7 +25,7 @@ export function Leaderboard({ entries }: LeaderboardProps) {
               key={entry.id}
             >
               <span className="font-mono text-amber-200">
-                {String(index + 1).padStart(2, "0")}
+                {String(index + 1).padStart(2, '0')}
               </span>
               <span className="truncate text-emerald-50">{entry.name}</span>
               <span className="font-semibold text-white">{entry.score}</span>
@@ -34,5 +34,5 @@ export function Leaderboard({ entries }: LeaderboardProps) {
         </ol>
       )}
     </section>
-  );
+  )
 }

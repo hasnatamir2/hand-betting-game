@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 body {
   margin: 0;
@@ -10,7 +10,7 @@ body {
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
-    "Segoe UI",
+    'Segoe UI',
     sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -61,7 +61,7 @@ button:not(:disabled) {
 .tile-card::before,
 .tile-card::after {
   border-radius: inherit;
-  content: "";
+  content: '';
   inset: 0;
   pointer-events: none;
   position: absolute;
@@ -213,7 +213,7 @@ button:not(:disabled) {
       transparent
     );
   border-radius: 999px;
-  content: "";
+  content: '';
   height: 64%;
   opacity: 0.7;
   position: absolute;
@@ -305,7 +305,7 @@ button:not(:disabled) {
 }
 
 .tile-card__character-rank {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
   font-size: clamp(2.8rem, 42cqw, 5.15rem);
   font-weight: 900;
   line-height: 0.82;
@@ -358,7 +358,7 @@ button:not(:disabled) {
 }
 
 .tile-card__seal-label {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
   font-size: clamp(0.94rem, 18cqw, 1.9rem);
   font-weight: 950;
   line-height: 0.92;

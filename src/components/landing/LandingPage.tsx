@@ -1,19 +1,19 @@
-import { Play } from "lucide-react";
-import { useEffect } from "react";
-import { useLeaderboardStore } from "../../stores/leaderboard-store";
-import { Leaderboard } from "./Leaderboard";
+import { Play } from 'lucide-react'
+import { useEffect } from 'react'
+import { useLeaderboardStore } from '../../stores/leaderboard-store'
+import { Leaderboard } from './Leaderboard'
 
 type LandingPageProps = {
-  onStart: () => void;
-};
+  onStart: () => void
+}
 
 export function LandingPage({ onStart }: LandingPageProps) {
-  const entries = useLeaderboardStore((state) => state.entries);
-  const loadLeaderboard = useLeaderboardStore((state) => state.loadLeaderboard);
+  const entries = useLeaderboardStore((state) => state.entries)
+  const loadLeaderboard = useLeaderboardStore((state) => state.loadLeaderboard)
 
   useEffect(() => {
-    loadLeaderboard();
-  }, [loadLeaderboard]);
+    loadLeaderboard()
+  }, [loadLeaderboard])
 
   return (
     <main className="min-h-svh overflow-hidden bg-[radial-gradient(circle_at_50%_20%,rgba(22,101,52,0.72),rgba(5,46,22,0.96)_44%,#030712_100%)] text-white">
@@ -70,5 +70,5 @@ export function LandingPage({ onStart }: LandingPageProps) {
         </aside>
       </div>
     </main>
-  );
+  )
 }

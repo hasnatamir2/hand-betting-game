@@ -1,19 +1,19 @@
-import { z } from "zod";
+import { z } from 'zod'
 
 export type LeaderboardEntry = {
-  id: string;
-  name: string;
-  score: number;
-  streak: number;
-  createdAt: string;
-};
+  id: string
+  name: string
+  score: number
+  streak: number
+  createdAt: string
+}
 
-export type NewLeaderboardEntry = Omit<LeaderboardEntry, "id" | "createdAt">;
+export type NewLeaderboardEntry = Omit<LeaderboardEntry, 'id' | 'createdAt'>
 
 export interface LeaderboardRepository {
-  load: () => LeaderboardEntry[];
-  save: (entries: LeaderboardEntry[]) => void;
-  add: (entry: NewLeaderboardEntry) => LeaderboardEntry[];
+  load: () => LeaderboardEntry[]
+  save: (entries: LeaderboardEntry[]) => void
+  add: (entry: NewLeaderboardEntry) => LeaderboardEntry[]
 }
 
 const LeaderboardEntrySchema = z.object({
@@ -22,12 +22,12 @@ const LeaderboardEntrySchema = z.object({
   score: z.number(),
   streak: z.number(),
   createdAt: z.string(),
-});
+})
 
-const LeaderboardSchema = z.array(LeaderboardEntrySchema);
+const LeaderboardSchema = z.array(LeaderboardEntrySchema)
 
-const LEADERBOARD_LIMIT = 5;
-const DEFAULT_LEADERBOARD_KEY = "hand-betting-game-leaderboard";
+const LEADERBOARD_LIMIT = 5
+const DEFAULT_LEADERBOARD_KEY = 'hand-betting-game-leaderboard'
 
 export function createLocalStorageLeaderboardRepository(
   storage: Storage | undefined,
@@ -36,34 +36,34 @@ export function createLocalStorageLeaderboardRepository(
   const repository: LeaderboardRepository = {
     load: () => {
       if (!storage) {
-        return [];
+        return []
       }
 
-      const rawValue = storage.getItem(key);
+      const rawValue = storage.getItem(key)
 
       if (!rawValue) {
-        return [];
+        return []
       }
 
       try {
-        const parsedValue: unknown = JSON.parse(rawValue);
-        const parsedEntries = LeaderboardSchema.safeParse(parsedValue);
+        const parsedValue: unknown = JSON.parse(rawValue)
+        const parsedEntries = LeaderboardSchema.safeParse(parsedValue)
 
         if (!parsedEntries.success) {
-          return [];
+          return []
         }
 
-        return sortAndLimitEntries(parsedEntries.data);
+        return sortAndLimitEntries(parsedEntries.data)
       } catch {
-        return [];
+        return []
       }
     },
     save: (entries) => {
       if (!storage) {
-        return;
+        return
       }
 
-      storage.setItem(key, JSON.stringify(sortAndLimitEntries(entries)));
+      storage.setItem(key, JSON.stringify(sortAndLimitEntries(entries)))
     },
     add: (entry) => {
       const nextEntries = sortAndLimitEntries([
@@ -74,29 +74,29 @@ export function createLocalStorageLeaderboardRepository(
           id: crypto.randomUUID(),
           createdAt: new Date().toISOString(),
         },
-      ]);
+      ])
 
-      repository.save(nextEntries);
-      return nextEntries;
+      repository.save(nextEntries)
+      return nextEntries
     },
-  };
+  }
 
-  return repository;
+  return repository
 }
 
 function sortAndLimitEntries(entries: LeaderboardEntry[]): LeaderboardEntry[] {
   return [...entries]
     .sort((first, second) => {
       if (second.score !== first.score) {
-        return second.score - first.score;
+        return second.score - first.score
       }
 
-      return second.streak - first.streak;
+      return second.streak - first.streak
     })
-    .slice(0, LEADERBOARD_LIMIT);
+    .slice(0, LEADERBOARD_LIMIT)
 }
 
 function normalizeName(name: string): string {
-  const normalizedName = name.trim();
-  return normalizedName.length > 0 ? normalizedName.slice(0, 18) : "Player";
+  const normalizedName = name.trim()
+  return normalizedName.length > 0 ? normalizedName.slice(0, 18) : 'Player'
 }
