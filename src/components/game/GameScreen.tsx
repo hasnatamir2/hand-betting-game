@@ -1,17 +1,17 @@
-import { LogOut } from 'lucide-react'
-import { BetControls } from './BetControls'
-import { GameOverDialog } from './GameOverDialog'
-import { HandDisplay } from './HandDisplay'
-import { HistoryPanel } from './HistoryPanel'
-import { PileStats } from './PileStats'
-import { useGameStore } from '../../stores/game-store'
+import { LogOut } from "lucide-react";
+import { BetControls } from "./BetControls";
+import { GameOverDialog } from "./GameOverDialog";
+import { HandDisplay } from "./HandDisplay";
+import { HistoryPanel } from "./HistoryPanel";
+import { PileStats } from "./PileStats";
+import { useGameStore } from "../../stores/game-store";
 
 export function GameScreen() {
-  const game = useGameStore((state) => state.game)
-  const lastRound = useGameStore((state) => state.lastRound)
-  const placeBet = useGameStore((state) => state.placeBet)
-  const startGame = useGameStore((state) => state.startGame)
-  const returnToLanding = useGameStore((state) => state.returnToLanding)
+  const game = useGameStore((state) => state.game);
+  const lastRound = useGameStore((state) => state.lastRound);
+  const placeBet = useGameStore((state) => state.placeBet);
+  const startGame = useGameStore((state) => state.startGame);
+  const returnToLanding = useGameStore((state) => state.returnToLanding);
 
   return (
     <main className="min-h-svh bg-[radial-gradient(circle_at_50%_25%,rgba(21,128,61,0.72),#052e16_48%,#020617_100%)] px-4 py-4 text-white md:px-6">
@@ -34,12 +34,9 @@ export function GameScreen() {
 
         <div className="grid flex-1 gap-4 xl:grid-cols-[1fr_22rem]">
           <section className="flex flex-col justify-center gap-7 rounded-md border border-white/10 bg-[linear-gradient(120deg,rgba(4,120,87,0.32),rgba(6,78,59,0.7))] p-4 shadow-2xl shadow-black/25 md:p-8">
-            <HandDisplay
-              hand={game.currentHand}
-              outcome={lastRound?.outcome}
-            />
+            <HandDisplay hand={game.currentHand} outcome={lastRound?.outcome} />
             <BetControls
-              disabled={game.status !== 'playing'}
+              disabled={game.status !== "playing"}
               onBet={placeBet}
             />
           </section>
@@ -61,13 +58,13 @@ export function GameScreen() {
         onReturn={returnToLanding}
       />
     </main>
-  )
+  );
 }
 
 type MetricProps = {
-  label: string
-  value: number
-}
+  label: string;
+  value: number;
+};
 
 function Metric({ label, value }: MetricProps) {
   return (
@@ -77,5 +74,5 @@ function Metric({ label, value }: MetricProps) {
       </span>
       <span className="font-mono text-xl font-black text-white">{value}</span>
     </div>
-  )
+  );
 }

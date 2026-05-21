@@ -1,11 +1,11 @@
-import { Archive, Layers3, RefreshCw } from 'lucide-react'
-import type { ReactElement } from 'react'
+import { Archive, Layers3, RefreshCw } from "lucide-react";
+import type { ReactElement } from "react";
 
 type PileStatsProps = {
-  drawPileCount: number
-  discardPileCount: number
-  reshuffleCount: number
-}
+  drawPileCount: number;
+  discardPileCount: number;
+  reshuffleCount: number;
+};
 
 export function PileStats({
   drawPileCount,
@@ -18,14 +18,14 @@ export function PileStats({
       <Stat icon={<Archive />} label="Discard" value={discardPileCount} />
       <Stat icon={<RefreshCw />} label="Reshuffle" value={reshuffleCount} />
     </div>
-  )
+  );
 }
 
 type StatProps = {
-  icon: ReactElement
-  label: string
-  value: number
-}
+  icon: ReactElement;
+  label: string;
+  value: number;
+};
 
 function Stat({ icon, label, value }: StatProps) {
   return (
@@ -36,5 +36,5 @@ function Stat({ icon, label, value }: StatProps) {
       </div>
       <div className="font-mono text-xl font-bold text-white">{value}</div>
     </div>
-  )
+  );
 }

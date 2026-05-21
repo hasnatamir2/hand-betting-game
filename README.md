@@ -134,19 +134,6 @@ Vitest covers:
 - The UI uses CSS-rendered Mahjong-style tiles instead of image assets, keeping
   the project lightweight and easy to theme.
 
-## Video Walkthrough Checklist
-
-1. Show landing page and leaderboard.
-2. Start a new game.
-3. Demonstrate higher/lower betting.
-4. Show tile value scaling.
-5. Show history and pile counters.
-6. Trigger or explain game-over conditions.
-7. Show the code architecture.
-8. Explain why the game engine is separate from React.
-9. Show unit tests.
-10. Explain how a future feature could be added safely.
-
 ## AI Usage Disclosure
 
 > AI was used for brainstorming architecture, edge-case review, and wording support. The implementation, tests, final design decisions, and code review were completed and verified by me.

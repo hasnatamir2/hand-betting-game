@@ -1,19 +1,19 @@
-import { Play } from 'lucide-react'
-import { useEffect } from 'react'
-import { useLeaderboardStore } from '../../stores/leaderboard-store'
-import { Leaderboard } from './Leaderboard'
+import { Play } from "lucide-react";
+import { useEffect } from "react";
+import { useLeaderboardStore } from "../../stores/leaderboard-store";
+import { Leaderboard } from "./Leaderboard";
 
 type LandingPageProps = {
-  onStart: () => void
-}
+  onStart: () => void;
+};
 
 export function LandingPage({ onStart }: LandingPageProps) {
-  const entries = useLeaderboardStore((state) => state.entries)
-  const loadLeaderboard = useLeaderboardStore((state) => state.loadLeaderboard)
+  const entries = useLeaderboardStore((state) => state.entries);
+  const loadLeaderboard = useLeaderboardStore((state) => state.loadLeaderboard);
 
   useEffect(() => {
-    loadLeaderboard()
-  }, [loadLeaderboard])
+    loadLeaderboard();
+  }, [loadLeaderboard]);
 
   return (
     <main className="min-h-svh overflow-hidden bg-[radial-gradient(circle_at_50%_20%,rgba(22,101,52,0.72),rgba(5,46,22,0.96)_44%,#030712_100%)] text-white">
@@ -26,8 +26,8 @@ export function LandingPage({ onStart }: LandingPageProps) {
             Hand Betting Game
           </h1>
           <p className="mt-5 max-w-2xl text-md leading-8 text-emerald-50/75">
-            Read the current five-tile hand, bet higher or lower, and manage
-            the pressure as honor tiles climb toward ten or fall toward zero.
+            Read the current five-tile hand, bet higher or lower, and manage the
+            pressure as honor tiles climb toward ten or fall toward zero.
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -53,9 +53,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
               Compare the current hand total against the table tempo.
             </div>
             <div className="rounded border border-white/10 bg-black/15 p-4">
-              <span className="block font-semibold text-amber-100">
-                2. Bet
-              </span>
+              <span className="block font-semibold text-amber-100">2. Bet</span>
               Choose whether the next five tiles land higher or lower.
             </div>
             <div className="rounded border border-white/10 bg-black/15 p-4">
@@ -72,5 +70,5 @@ export function LandingPage({ onStart }: LandingPageProps) {
         </aside>
       </div>
     </main>
-  )
+  );
 }

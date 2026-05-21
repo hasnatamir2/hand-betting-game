@@ -1,11 +1,16 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 body {
   margin: 0;
   min-width: 320px;
   background: #020617;
   font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
     sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -26,8 +31,17 @@ button:not(:disabled) {
   border: 1px solid oklch(72% 0.035 82);
   border-radius: clamp(0.48rem, 7cqw, 0.78rem);
   background:
-    radial-gradient(circle at 24% 14%, oklch(99% 0.012 88 / 0.92), transparent 28%),
-    linear-gradient(145deg, oklch(97% 0.028 86), oklch(87% 0.056 82) 58%, oklch(73% 0.058 75));
+    radial-gradient(
+      circle at 24% 14%,
+      oklch(99% 0.012 88 / 0.92),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      oklch(97% 0.028 86),
+      oklch(87% 0.056 82) 58%,
+      oklch(73% 0.058 75)
+    );
   box-shadow:
     inset 0 1px 0 oklch(100% 0.006 90 / 0.86),
     inset 0 -0.55rem 1rem oklch(50% 0.052 75 / 0.22),
@@ -47,7 +61,7 @@ button:not(:disabled) {
 .tile-card::before,
 .tile-card::after {
   border-radius: inherit;
-  content: '';
+  content: "";
   inset: 0;
   pointer-events: none;
   position: absolute;
@@ -63,9 +77,22 @@ button:not(:disabled) {
 
 .tile-card::after {
   background-image:
-    radial-gradient(circle at 18% 22%, oklch(64% 0.035 76 / 0.16) 0 0.04rem, transparent 0.055rem),
-    radial-gradient(circle at 72% 64%, oklch(100% 0.006 88 / 0.4) 0 0.035rem, transparent 0.052rem),
-    linear-gradient(120deg, transparent 0 44%, oklch(100% 0.004 90 / 0.22) 48%, transparent 54% 100%);
+    radial-gradient(
+      circle at 18% 22%,
+      oklch(64% 0.035 76 / 0.16) 0 0.04rem,
+      transparent 0.055rem
+    ),
+    radial-gradient(
+      circle at 72% 64%,
+      oklch(100% 0.006 88 / 0.4) 0 0.035rem,
+      transparent 0.052rem
+    ),
+    linear-gradient(
+      120deg,
+      transparent 0 44%,
+      oklch(100% 0.004 90 / 0.22) 48%,
+      transparent 54% 100%
+    );
   background-size:
     1.7rem 1.45rem,
     1.2rem 1.1rem,
@@ -86,7 +113,11 @@ button:not(:disabled) {
 }
 
 .tile-card__shine {
-  background: radial-gradient(circle at 32% 16%, oklch(100% 0.006 90 / 0.82), transparent 34%);
+  background: radial-gradient(
+    circle at 32% 16%,
+    oklch(100% 0.006 90 / 0.82),
+    transparent 34%
+  );
   inset: -42% -38% 42% -38%;
   opacity: 0.3;
   pointer-events: none;
@@ -105,7 +136,12 @@ button:not(:disabled) {
 
 .tile-card__face {
   background:
-    linear-gradient(155deg, oklch(99% 0.018 88), oklch(95% 0.034 83) 58%, oklch(90% 0.048 79)),
+    linear-gradient(
+      155deg,
+      oklch(99% 0.018 88),
+      oklch(95% 0.034 83) 58%,
+      oklch(90% 0.048 79)
+    ),
     radial-gradient(circle at 50% 38%, var(--tile-wash), transparent 62%);
   border: 1px solid oklch(72% 0.035 84 / 0.76);
   border-radius: clamp(0.34rem, 5cqw, 0.56rem);
@@ -170,9 +206,14 @@ button:not(:disabled) {
 .tile-card__art::before {
   background:
     radial-gradient(ellipse at center, var(--tile-glow), transparent 68%),
-    linear-gradient(90deg, transparent, color-mix(in oklch, var(--tile-ink) 18%, transparent), transparent);
+    linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklch, var(--tile-ink) 18%, transparent),
+      transparent
+    );
   border-radius: 999px;
-  content: '';
+  content: "";
   height: 64%;
   opacity: 0.7;
   position: absolute;
@@ -203,9 +244,22 @@ button:not(:disabled) {
 .tile-card__dot {
   aspect-ratio: 1;
   background:
-    radial-gradient(circle at 50% 50%, oklch(99% 0.012 88) 0 22%, transparent 24%),
-    radial-gradient(circle at 38% 32%, oklch(100% 0.006 90 / 0.8), transparent 28%),
-    radial-gradient(circle at 50% 50%, var(--tile-wash) 0 44%, var(--tile-ink) 46% 63%, var(--tile-deep) 65%);
+    radial-gradient(
+      circle at 50% 50%,
+      oklch(99% 0.012 88) 0 22%,
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 38% 32%,
+      oklch(100% 0.006 90 / 0.8),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      var(--tile-wash) 0 44%,
+      var(--tile-ink) 46% 63%,
+      var(--tile-deep) 65%
+    );
   border: 1px solid color-mix(in oklch, var(--tile-deep) 66%, transparent);
   border-radius: 999px;
   box-shadow:
@@ -216,8 +270,22 @@ button:not(:disabled) {
 
 .tile-card__bamboo {
   background:
-    linear-gradient(90deg, transparent 0 18%, color-mix(in oklch, var(--tile-deep) 72%, transparent) 19% 27%, transparent 28% 72%, color-mix(in oklch, var(--tile-deep) 72%, transparent) 73% 81%, transparent 82% 100%),
-    linear-gradient(180deg, color-mix(in oklch, var(--tile-wash) 65%, oklch(99% 0.012 88)) 0 15%, var(--tile-ink) 16% 42%, var(--tile-wash) 43% 56%, var(--tile-ink) 57% 84%, var(--tile-deep) 85%);
+    linear-gradient(
+      90deg,
+      transparent 0 18%,
+      color-mix(in oklch, var(--tile-deep) 72%, transparent) 19% 27%,
+      transparent 28% 72%,
+      color-mix(in oklch, var(--tile-deep) 72%, transparent) 73% 81%,
+      transparent 82% 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--tile-wash) 65%, oklch(99% 0.012 88)) 0 15%,
+      var(--tile-ink) 16% 42%,
+      var(--tile-wash) 43% 56%,
+      var(--tile-ink) 57% 84%,
+      var(--tile-deep) 85%
+    );
   border-radius: 999px;
   box-shadow:
     inset 0.08rem 0 0.08rem oklch(100% 0.006 90 / 0.44),
@@ -237,7 +305,7 @@ button:not(:disabled) {
 }
 
 .tile-card__character-rank {
-  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
   font-size: clamp(2.8rem, 42cqw, 5.15rem);
   font-weight: 900;
   line-height: 0.82;
@@ -265,7 +333,11 @@ button:not(:disabled) {
   align-items: center;
   aspect-ratio: 1;
   background:
-    linear-gradient(145deg, color-mix(in oklch, var(--tile-wash) 74%, oklch(99% 0.012 88)), oklch(96% 0.026 86)),
+    linear-gradient(
+      145deg,
+      color-mix(in oklch, var(--tile-wash) 74%, oklch(99% 0.012 88)),
+      oklch(96% 0.026 86)
+    ),
     radial-gradient(circle at center, var(--tile-glow), transparent 64%);
   border: clamp(0.1rem, 1.7cqw, 0.18rem) solid var(--tile-ink);
   border-radius: clamp(0.36rem, 5cqw, 0.58rem);
@@ -286,7 +358,7 @@ button:not(:disabled) {
 }
 
 .tile-card__seal-label {
-  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
   font-size: clamp(0.94rem, 18cqw, 1.9rem);
   font-weight: 950;
   line-height: 0.92;
